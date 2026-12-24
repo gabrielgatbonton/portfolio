@@ -1,0 +1,61 @@
+---
+title: "Bringing live production under Terraform with zero rebuilds"
+slug: "terraform-import"
+summary: "93 running production resources moved under code without a single rebuild."
+status: "live"
+role: "Creator and sole developer"
+period: "Sep 2026 to present"
+stack: ["Terraform", "Infrastructure as code", "Technical writing"]
+featured: true
+order: 1
+keyNumber:
+  value: "93"
+  label: "production resources under code, zero rebuilds"
+---
+
+## Context
+
+Converge Cloud's production infrastructure had been built by hand in the console: networks, servers, disks, a load balancer and an auto scaling group serving our public sites and internal platform. Nothing was in code, so every change depended on someone remembering how things were set up. I took on bringing all of it under Terraform, without touching anything that was running.
+
+## Constraints
+
+- **Everything already existed.** Rebuilding resources to get them into code would have meant downtime on live services.
+- **Every change had to be reviewable.** Nothing could reach production without a plan someone had read.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/terraform-import.svg"
+  alt="Import loop: write code to match the live resource, import it into state, run terraform plan, and check for no changes. If there are changes, go back to the code; if there are none, the resource is under code. Change workflow: the plan is saved to a file, reviewed, then applied by one designated person from that saved plan."
+/>
+
+**AWS equivalent:** the same import-first approach works on AWS with Terraform `import` blocks. On AWS, an S3 backend adds native state locking (`use_lockfile = true`) as a second safeguard under the same designated-applier rule.
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| How to get resources into code | Import-first: write code to match each live resource, import, repeat until the plan is clean | Recreate resources from new code | No rebuilds and no downtime. **Cost:** it's slow, because every resource is written by hand. |
+| Provider version | Pin a tested provider version | Track the latest provider | Plans stay trustworthy, because provider upgrades are tested before use. **Cost:** every upgrade needs a two-stage test first. |
+| Applying changes | One designated applier, and every apply uses a saved, reviewed plan | Anyone applies when they need to | No two applies overlap, and every change is read before it runs. **Cost:** every change takes an extra review step, so it's a MUST rule in the team guide. |
+
+</DecisionTable>
+
+## Results
+
+- **93 resources across 19 types under code**: networking, subnets, routing, NAT, network ACLs, security groups, servers, disks, snapshots, storage buckets, a load balancer and an auto scaling group.
+- **Zero rebuilds and zero downtime** during the import.
+- **Four near-incidents caught at plan time.** One was a one-line change that would have interrupted services.
+- **23 old backups rotated out** once they were visible in code.
+- **An official Terraform guide** for every team on the platform, covering setup, the change workflow, operations, a security baseline, troubleshooting and FAQs. Every rule is tagged MUST, SHOULD or MAY, with this project as the worked example.
+- A typical infrastructure change dropped from 2 to 4 hours, mostly spent finding resources in the console, to 10 to 30 minutes (estimate).
+
+## What I'd do differently
+
+I'd write the operating model (designated applier, saved plans, recovery runbook) before importing the first resource instead of alongside it. The plan reviews caught real problems, and having the rules in place from day one would have made the early imports less nerve-racking. I'd keep the saved-plan rule on any platform: it's what caught the risky changes.
+
+## Stack and my role
+
+Creator and sole developer of the Terraform codebase and sole author of the team's Terraform guide. Terraform and technical writing.

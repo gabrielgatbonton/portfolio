@@ -1,0 +1,12 @@
+---
+title: "Service status and advisory management"
+slug: "service-status-management"
+summary: "The backend and staff screens for managing incidents, maintenance, approvals and customer advisories."
+status: "built"
+area: "Operations platform"
+stack: ["Python", "Django", "Django REST Framework", "Celery", "Redis", "PostgreSQL", "React", "TypeScript"]
+order: 6
+caseStudy: "status-page"
+---
+
+One backend serves two audiences: a narrow read-only API for the public status page, and a permission-gated API for staff. Advisory emails go through a database outbox, so they survive restarts. If automatic sending is down, staff can send them by hand. More than 2,800 automated tests cover the backend and staff screens alone; with the public status page's tests, the whole system has more than 2,900. Creator and sole developer. Built; not deployed yet.

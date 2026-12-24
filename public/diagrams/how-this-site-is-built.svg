@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1024 482">
+  <style>
+    .diagram text { font: 500 15px var(--font-geist-sans, system-ui), sans-serif; fill: var(--foreground, #1a1d23); text-anchor: middle; }
+    .diagram .start { text-anchor: start; }
+    .diagram .end { text-anchor: end; }
+    .diagram .note { font-size: 13px; font-weight: 400; fill: var(--muted, #586070); }
+    .diagram .box { fill: var(--background, #fff); stroke: var(--muted, #586070); stroke-width: 1.25; }
+    .diagram .group { fill: var(--surface, #f5f6f8); stroke: var(--muted, #586070); stroke-opacity: 0.5; }
+    .diagram .line { fill: none; stroke: var(--muted, #586070); stroke-width: 1.5; }
+    .diagram .dashed { stroke-dasharray: 5 4; }
+    .diagram .head { fill: var(--muted, #586070); }
+    .diagram .accent-box { fill: #1c4587; stroke: var(--accent, #1c4587); stroke-width: 1.25; }
+    .diagram .accent-line { fill: none; stroke: var(--accent, #1c4587); stroke-width: 3; }
+    .diagram text.on-accent { fill: #fff; }
+    .diagram text.accent-label { fill: var(--accent, #1c4587); font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="how-this-site-is-built-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+  <!-- AWS resources, request path left to right -->
+  <rect class="group" x="172" y="2" width="580" height="340" rx="12"/>
+  <text class="start" x="192" y="30">AWS</text>
+  <rect class="box" x="192" y="46" width="115" height="60" rx="8"/>
+  <text x="249" y="72">Route 53</text>
+  <text class="note" x="249" y="91">DNS, DKIM</text>
+  <rect class="box" x="327" y="46" width="115" height="60" rx="8"/>
+  <text x="384" y="72">ACM</text>
+  <text class="note" x="384" y="91">TLS certificate</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M384 106V136"/>
+  <rect class="group dashed" x="192" y="136" width="250" height="188" rx="10"/>
+  <text class="start" x="208" y="162">CloudFront</text>
+  <text class="note start" x="208" y="181">HTTP/2 and HTTP/3, IPv6</text>
+  <rect class="box" x="208" y="194" width="218" height="50" rx="8"/>
+  <text x="317" y="215">CloudFront Function</text>
+  <text class="note" x="317" y="233">www redirect, clean URLs</text>
+  <rect class="box" x="208" y="256" width="218" height="50" rx="8"/>
+  <text x="317" y="277">Response headers</text>
+  <text class="note" x="317" y="295">CSP, HSTS, nosniff</text>
+  <!-- Contact form path -->
+  <rect class="group dashed" x="458" y="14" width="278" height="106" rx="10"/>
+  <text class="start" x="474" y="36">Contact form</text>
+  <rect class="box" x="470" y="48" width="76" height="60" rx="8"/>
+  <text x="508" y="74">HTTP API</text>
+  <text class="note" x="508" y="93">throttled</text>
+  <rect class="box" x="564" y="48" width="72" height="60" rx="8"/>
+  <text x="600" y="74">Lambda</text>
+  <text class="note" x="600" y="93">validates</text>
+  <rect class="box" x="654" y="48" width="70" height="60" rx="8"/>
+  <text x="689" y="74">SES</text>
+  <text class="note" x="689" y="93">emails me</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M546 78H564"/>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M636 78H654"/>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M442 150H508V108"/>
+  <text class="accent-label" x="472" y="143">/api/*</text>
+  <!-- Private boundary (accent) -->
+  <rect class="group" x="572" y="164" width="160" height="130" rx="10"/>
+  <rect class="accent-line" x="572" y="164" width="160" height="130" rx="10"/>
+  <text class="start accent-label" x="588" y="188">Private</text>
+  <rect class="box" x="588" y="199" width="128" height="60" rx="8"/>
+  <text x="652" y="234">S3 bucket</text>
+  <rect class="box" x="1" y="199" width="110" height="60" rx="8"/>
+  <text x="56" y="234">Visitor</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M56 199V76H192"/>
+  <text class="note" x="114" y="66">DNS lookup</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M111 229H192"/>
+  <text class="note" x="141" y="219">HTTPS</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M442 229H571"/>
+  <text class="accent-label" x="506" y="200">Origin Access</text>
+  <text class="accent-label" x="506" y="219">Control</text>
+  <!-- Terraform -->
+  <rect class="group" x="814" y="2" width="209" height="340" rx="12"/>
+  <text class="start" x="830" y="30">Terraform</text>
+  <rect class="box" x="830" y="62" width="177" height="72" rx="8"/>
+  <text x="918" y="94">Bootstrap stack</text>
+  <text class="note" x="918" y="113">state bucket</text>
+  <rect class="box" x="830" y="200" width="177" height="110" rx="8"/>
+  <text x="918" y="230">Site stack</text>
+  <text class="note" x="918" y="249">bucket, CDN, deploy role</text>
+  <text class="note" x="918" y="268">DNS records, certificate</text>
+  <text class="note" x="918" y="287">contact API, SES</text>
+  <path class="line dashed" marker-end="url(#how-this-site-is-built-arrow)" d="M814 172H752"/>
+  <text class="note" x="784" y="162">defines</text>
+  <!-- Deploy path -->
+  <rect class="box" x="1" y="420" width="130" height="60" rx="8"/>
+  <text x="66" y="455">Merge to main</text>
+  <rect class="box" x="181" y="420" width="150" height="60" rx="8"/>
+  <text x="256" y="455">GitHub Actions</text>
+  <rect class="box" x="381" y="420" width="198" height="60" rx="8"/>
+  <text x="480" y="446">AWS sign-in via OIDC</text>
+  <text class="note" x="480" y="465">short-lived</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M131 450H181"/>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M331 450H381"/>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M440 420V384H317V324"/>
+  <text class="note" x="378" y="375">Invalidate cache</text>
+  <path class="line" marker-end="url(#how-this-site-is-built-arrow)" d="M520 420V384H652V296"/>
+  <text class="note" x="586" y="375">Upload build</text>
+</svg>

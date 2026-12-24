@@ -1,0 +1,64 @@
+---
+title: "A public status page that never exposes its backend"
+slug: "status-page"
+summary: "A Converge Cloud health dashboard and incident system, built so the public page can never reach the private management backend directly."
+status: "built"
+role: "Creator and sole developer"
+period: "Jun 2026 to present"
+stack: ["Next.js", "React", "TypeScript", "Django", "Django REST Framework", "Celery", "Redis", "PostgreSQL", "Docker"]
+featured: true
+order: 3
+keyNumber:
+  value: "90%"
+  label: "fewer database queries per request, from 60 to 6"
+---
+
+## Context
+
+Converge Cloud needed a public health dashboard, in the style of major cloud providers' status pages, plus a way for the operations team to manage incidents and maintenance and send advisory emails to customers. I designed and built the whole system as sole developer: the backend, the staff screens and the public page. It's built and ready for deployment on our Kubernetes platform, which is in testing.
+
+## Constraints
+
+- **The data lives in a private management system.** Putting that backend on the internet was not acceptable.
+- **The public page must stay fast under load**, especially during an incident, when traffic spikes.
+- **Advisory emails can't be lost or sent twice**, even if a worker restarts mid-send.
+- **One developer** for the backend, staff screens and public page.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/status-page.svg"
+  alt="Visitors reach a status page that runs server-side only, with short per-instance caches and a CSP nonce per request. Its server crosses into a private network to call a public read-only API; browsers never call the backend. The same Django backend serves staff screens through a separate permission-gated API. Advisory emails are written to an outbox table in PostgreSQL, sent by an email worker, and delivered to customers by a shared mail relay, via an email provider."
+/>
+
+**AWS equivalent:** the status page on ECS Fargate behind CloudFront, the backend's public API reachable only from the page's service through a private security group, PostgreSQL on RDS, the outbox worker as a separate ECS service, and SES for delivery. ElastiCache for Redis would replace the per-instance caches.
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| How the public page gets data | The page's server calls the API; the browser never does | A public API called from the browser | The management backend is never exposed to the internet. **Cost:** the page's server has to cache well to protect the backend. |
+| API shape | One backend, two audiences: a narrow public read-only API and a permission-gated staff API | Two separate backends | One source of truth and one codebase. **Cost:** every new endpoint needs a deliberate choice about who can reach it. |
+| Caching | Short per-instance caches: 30 s for live events, 300 s for history | A shared cache | Pages stay fast with nothing new to run. **Cost:** two instances can disagree for up to 5 minutes. |
+| Emails | Database outbox with a dedicated worker, then a shared mail relay | Sending email inside the request | Emails survive restarts, and a status check stops double sends. **Cost:** staff see "queued" before "sent". |
+| RSS feeds | Through an allowlisted server-side proxy | Fetching feeds from the browser | The backend stays private and only approved feeds pass through. **Cost:** each new feed has to be added to the list. |
+
+</DecisionTable>
+
+## Results
+
+- **Database queries per request cut by 90%, from 60 to 6** on the busiest endpoint, and from 16 to 1 on current status.
+- **More than 2,900 automated tests across the whole system** on the active development branch: 2,202 on the backend, 692 on the staff screens and 39 on the public status page.
+- Business rules that span several tables are enforced in a service layer with row locks.
+- A per-request Content Security Policy protects the public page against injected scripts.
+- **Built and containerized, ready for Kubernetes.** Not deployed yet.
+
+## What I'd do differently
+
+The per-instance caches were the right call for a first version, but they mean two pods can show slightly different data for up to five minutes. A shared Redis cache is the documented upgrade, and I'd plan for it from the start next time, since our Kubernetes platform will run Redis anyway.
+
+## Stack and my role
+
+Creator and sole developer of the backend (Python, Django, Django REST Framework, Celery, Redis, PostgreSQL), the staff screens (React, TypeScript, Mantine, Tiptap, Vitest) and the public status page (Next.js, React, TypeScript, Docker). I also built the shared mail relay it sends through.

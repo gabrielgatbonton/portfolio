@@ -1,0 +1,20 @@
+{
+  "portrait-home": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      240,
+      480,
+      720
+    ]
+  },
+  "portrait-about": {
+    "width": 1108,
+    "height": 1385,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  }
+}

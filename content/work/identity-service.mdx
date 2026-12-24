@@ -1,0 +1,11 @@
+---
+title: "Identity and access service"
+slug: "identity-service"
+summary: "Sign-in, signed tokens, roles and permissions for every internal tool. I started it and built its foundations."
+status: "live"
+area: "Operations platform"
+stack: ["Python", "Django", "Django REST Framework", "Celery", "Redis", "PostgreSQL"]
+order: 8
+---
+
+It issues RS256-signed tokens, so each backend verifies them locally with a public key, and caches permissions in Redis so most authorization checks never call the service. It also handles audit and real-time notifications. Founding contributor; a teammate has led its development since.

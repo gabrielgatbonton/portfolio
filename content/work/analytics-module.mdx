@@ -1,0 +1,11 @@
+---
+title: "Analytics module"
+slug: "analytics-module"
+summary: "Infrastructure metrics, cost and utilization as charts, ranked lists and KPI cards, with no backend of its own."
+status: "live"
+area: "Operations platform"
+stack: ["React", "TypeScript", "Mantine", "RTK Query"]
+order: 11
+---
+
+I deliberately gave it no backend: it reads the monitoring module's existing API. That meant nothing new to deploy or secure, at the cost of depending on that API's shape. Creator and sole developer. Live with its first section, usage and billing analytics. Sections for the other modules are planned.

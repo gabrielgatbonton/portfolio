@@ -1,0 +1,11 @@
+---
+title: "Shared mail relay"
+slug: "mail-relay"
+summary: "A private relay every internal app sends email through, so a compromised app can't impersonate another."
+status: "built"
+area: "Infrastructure"
+stack: ["Postfix", "Alpine Linux", "Docker", "Kubernetes"]
+order: 15
+---
+
+It's the only component that talks to the upstream mail provider and keeps its own retry queue. Every app connects over TLS with its own login and may send only as its own address. It runs as a single instance, because a shared mail queue can't safely run twice, so apps retry while it restarts. Tested from development against a live mail provider. Built for our Kubernetes platform; not deployed yet.

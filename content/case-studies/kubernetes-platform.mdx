@@ -1,0 +1,67 @@
+---
+title: "Designing a Kubernetes platform within tight constraints"
+slug: "kubernetes-platform"
+summary: "A plan to move ten services onto one Kubernetes cluster per environment, with a self-managed control plane, self-run databases and two zones."
+status: "in-testing"
+role: "Architect and lead engineer"
+period: "Oct 2026 to present"
+stack: ["Kubernetes", "Helm", "cert-manager", "Terraform"]
+featured: false
+order: 5
+keyNumber:
+  value: "5 to 1"
+  label: "deployment patterns, by design"
+---
+
+## Context
+
+Our ten services, including the internal operations platform and the public pricing calculator, run on individually managed servers and are deployed five different ways. I'm leading the move to one Kubernetes cluster per environment, so every service is deployed, scaled, secured and monitored the same way. I wrote the architecture and a step-by-step build guide, and built the staging cluster first. **It is in testing on staging; production has not moved yet.**
+
+## Constraints
+
+- **A self-managed control plane.**
+- **Self-run PostgreSQL and Redis.**
+- **Two availability zones.**
+- **Staging must mirror production** without any network path back to it.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/kubernetes-platform.svg"
+  caption="The target design. The staging cluster is built, but no application runs on it yet."
+  alt="The target design for a staging cluster spread across two zones. The cluster is built, but no application runs on it yet. It has two control-plane nodes in Zone A and one in Zone B. Losing Zone A loses quorum, which is accepted. Separate node pools spanning both zones run public workloads and staff workloads. A platform pool for CI runners and monitoring (Prometheus, Grafana and Loki) is planned, not installed. In the design, a load balancer routes straight to pods in the public pool. Production data reaches staging through a one-way storage copy with no network path."
+/>
+
+**AWS equivalent:** Amazon EKS removes the hardest part, since AWS runs the control plane across three Availability Zones. Managed node groups replace the node pools, the AWS Load Balancer Controller with IP targets routes straight to pods, RDS Multi-AZ and ElastiCache replace the self-run databases, and Amazon Managed Prometheus and Grafana can replace the planned self-hosted monitoring.
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| Control plane | Three control-plane nodes across both zones | A single control-plane node | The cluster survives losing a node. **Cost:** with only two zones, losing the zone that holds two nodes still stops the control plane. We accepted that because the platform has only two zones. |
+| Traffic into the cluster | Load balancer routes straight to pods | An in-cluster ingress proxy | There are no proxy pods that could run out of resources. **Cost:** certificate renewal and some routing features have to be handled outside the cluster. |
+| Workload isolation | Separate node pools for public and staff workloads | One shared pool | Public sites never share machines with staff systems. **Cost:** more pools to size, and every workload needs a placement rule. |
+| Deploy credentials | CI runners inside the cluster | External runners with cluster credentials | By design, deploy credentials never leave the cluster. **Cost:** the cluster carries its own CI load, so those jobs get the lowest priority. |
+| Resource settings | Memory requests equal to limits, no CPU limits | CPU limits on every pod | Memory use is predictable and CPU isn't throttled. **Cost:** it needs autoscaling and quotas so one service can't starve the others. |
+| Staging data | One-way, storage-based copy of production | A live connection to production | Staging has no network path to production. **Cost:** staging data lags behind production. |
+
+</DecisionTable>
+
+## Results
+
+- **Staging cluster built on 1 December 2026.** No application runs on it yet. The pricing calculator goes first.
+- **Recovery is tested, not assumed.** The cluster's state is backed up on a schedule, encrypted, and I've restored one backup successfully.
+- **Network isolation is proved.** I tested the network rules in both directions, allowed and blocked, on every node pool.
+- **Node sizes come from measurement.** The network add-on limits how many pods fit on a node, so pod count, not CPU, decides the size.
+- **Certificates are automated** in staging with an internal certificate authority.
+- One deployment pattern is designed to replace five.
+
+## What I'd do differently
+
+Two zones force an uncomfortable quorum trade-off. On a platform with three zones, or with a managed control plane like EKS, that risk disappears, and it's the first thing I'd change given the option. I'd also bring in a shared Redis early, so services can share sessions and caches.
+
+## Stack and my role
+
+Architect and lead engineer: wrote the architecture and build guide and built the staging cluster. Kubernetes, Helm, cert-manager and Terraform. Planned next: GitLab CI runners in the cluster, and Prometheus, Grafana and Loki for monitoring.

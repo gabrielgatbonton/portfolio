@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1024 444">
+  <style>
+    .diagram text { font: 500 15px var(--font-geist-sans, system-ui), sans-serif; fill: var(--foreground, #1a1d23); text-anchor: middle; }
+    .diagram .start { text-anchor: start; }
+    .diagram .end { text-anchor: end; }
+    .diagram .note { font-size: 13px; font-weight: 400; fill: var(--muted, #586070); }
+    .diagram .box { fill: var(--background, #fff); stroke: var(--muted, #586070); stroke-width: 1.25; }
+    .diagram .group { fill: var(--surface, #f5f6f8); stroke: var(--muted, #586070); stroke-opacity: 0.5; }
+    .diagram .line { fill: none; stroke: var(--muted, #586070); stroke-width: 1.5; }
+    .diagram .dashed { stroke-dasharray: 5 4; }
+    .diagram .head { fill: var(--muted, #586070); }
+    .diagram .accent-box { fill: #1c4587; stroke: var(--accent, #1c4587); stroke-width: 1.25; }
+    .diagram .accent-line { fill: none; stroke: var(--accent, #1c4587); stroke-width: 3; }
+    .diagram text.on-accent { fill: #fff; }
+    .diagram text.accent-label { fill: var(--accent, #1c4587); font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="operations-platform-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+  <!-- Web shell (accent) -->
+  <rect class="box" x="1" y="57" width="130" height="60" rx="8"/>
+  <text x="66" y="83">Staff</text>
+  <text class="note" x="66" y="102">3 divisions</text>
+  <rect class="group" x="192" y="2" width="830" height="170" rx="12"/>
+  <rect class="accent-line" x="192" y="2" width="830" height="170" rx="12"/>
+  <text class="start accent-label" x="212" y="30">Web shell</text>
+  <rect class="box" x="212" y="46" width="144" height="48" rx="8"/>
+  <text x="284" y="75">Module 1</text>
+  <rect class="box" x="374" y="46" width="144" height="48" rx="8"/>
+  <text x="446" y="75">Module 2</text>
+  <rect class="box" x="536" y="46" width="144" height="48" rx="8"/>
+  <text x="608" y="75">Module 3</text>
+  <rect class="box" x="698" y="46" width="144" height="48" rx="8"/>
+  <text x="770" y="75">Module 4</text>
+  <rect class="box" x="860" y="46" width="142" height="48" rx="8"/>
+  <text x="931" y="75">Module 5</text>
+  <rect class="box" x="212" y="110" width="790" height="42" rx="8"/>
+  <text x="607" y="136">shared router, store, theme, UI library</text>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M131 87H190"/>
+  <!-- Identity, cache, backends -->
+  <rect class="box" x="192" y="226" width="250" height="64" rx="8"/>
+  <text x="317" y="254">Identity service</text>
+  <text class="note" x="317" y="274">sign-in, RS256 tokens, roles</text>
+  <rect class="box" x="527" y="226" width="160" height="64" rx="8"/>
+  <text x="607" y="254">Redis</text>
+  <text class="note" x="607" y="274">permission cache</text>
+  <rect class="box" x="772" y="226" width="250" height="64" rx="8"/>
+  <text x="897" y="254">Module backends</text>
+  <text class="note" x="897" y="274">verify token locally with public key</text>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M317 173V226"/>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M897 173V226"/>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M442 258H527"/>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M772 258H687"/>
+  <!-- Release flow -->
+  <rect class="group" x="1" y="326" width="1022" height="117" rx="12"/>
+  <text class="start" x="20" y="353">Release flow</text>
+  <rect class="box" x="20" y="371" width="204" height="50" rx="8"/>
+  <text x="122" y="401">Tag module</text>
+  <rect class="box" x="280" y="371" width="204" height="50" rx="8"/>
+  <text x="382" y="401">Publish package</text>
+  <rect class="box" x="540" y="371" width="204" height="50" rx="8"/>
+  <text x="642" y="401">Reviewed update to shell</text>
+  <rect class="box" x="800" y="371" width="204" height="50" rx="8"/>
+  <text x="902" y="401">Rebuild and deploy</text>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M224 396H280"/>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M484 396H540"/>
+  <path class="line" marker-end="url(#operations-platform-arrow)" d="M744 396H800"/>
+</svg>

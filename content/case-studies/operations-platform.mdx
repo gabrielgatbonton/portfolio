@@ -1,0 +1,62 @@
+---
+title: "One platform, many modules, one login"
+slug: "operations-platform"
+summary: "The single web app Converge Cloud's operations staff use every day: five modules, one sign-in, each person seeing only what their permissions allow."
+status: "live"
+role: "Creator and lead developer (frontend platform), founding contributor (identity service)"
+period: "Aug 2025 to present"
+stack: ["React", "TypeScript", "Vite", "Redux Toolkit", "Mantine", "Django", "Redis", "GitLab CI", "npm"]
+featured: false
+order: 4
+keyNumber:
+  value: "~20"
+  label: "staff across 3 divisions"
+---
+
+## Context
+
+Converge Cloud's operations team needed many internal tools: data center inventory, usage and billing monitoring, analytics, service status and more. Building each as a separate app would have meant separate logins, separate deployments and an inconsistent experience. I created the frontend platform that brings them together. It was rolled out gradually from early 2026, module by module, is still in alpha, and is used daily by about 20 staff across three divisions.
+
+## Constraints
+
+- **Many modules, built by a three-person team**, each module in its own repository.
+- **Different people need different access.** Each division should see only the tools and actions its permissions allow.
+- **Every backend has to check permissions** without turning the identity service into a bottleneck.
+- **Releases had to stay fast** as the number of modules grew.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/operations-platform.svg"
+  alt="Staff from three divisions use a single web shell that holds five modules sharing one router, store, theme and UI library. The shell signs staff in through the identity service, which issues RS256-signed tokens, and calls the module backends, which verify tokens locally with the public key. The identity service and the module backends share a Redis permission cache. Release flow: tagging a module publishes its package, which leads to a reviewed update to the shell, then a rebuild and deploy."
+/>
+
+**AWS equivalent:** the shell as a static site on S3 and CloudFront, Amazon Cognito (or any OIDC provider) issuing JWTs that each service verifies against a public JWKS endpoint, ElastiCache for the permission cache, and CodeArtifact as the private package registry.
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| How modules join the app | Bundled into the shell at build time | Runtime module federation | One static site to host, with one router, store and theme, and type checking across modules. **Cost:** a module release needs a shell rebuild, and all modules share framework versions. |
+| Token checks | RS256-signed tokens, verified locally by each backend | Calling the identity service on every request | No extra network call per request. **Cost:** every backend has to verify tokens in the same way. |
+| Permission checks | Permissions cached in Redis | Looking them up in the identity service each time | Most checks never reach the identity service. **Cost:** the cache has to be kept available and up to date. |
+| Releases | Tagging a module publishes it and opens a reviewed update on the shell | Manual version bumps | Module teams release without touching the shell by hand, and every change is reviewed. **Cost:** someone has to merge each update. |
+
+</DecisionTable>
+
+## Results
+
+- **Replaced three separate systems**, each with its own login page and its own accounts, with one sign-in and permission-based access.
+- **Releases went from a manual, error-prone script that took up to an hour to an automated, reviewed pipeline that deploys in under 20 minutes.**
+- **Five modules in production**, used daily by **about 20 staff across three divisions**. Rolled out gradually from early 2026, module by module, still in alpha.
+- A shared UI component library with **more than 50 releases**, reaching 1.0 in September 2026.
+
+## What I'd do differently
+
+Build-time bundling has served us well, but the shared framework versions become a coordination cost as modules grow. I'd write a version upgrade policy early, so one module can't hold the rest back, and revisit runtime loading only if a module ever needs to ship on its own schedule.
+
+## Stack and my role
+
+Creator and lead developer of the web shell (Vite, React, TypeScript, Redux Toolkit, Mantine) and creator of the shared UI component library. Founding contributor of the identity and access service (Python, Django, Redis), which a teammate has led since. Built the release pipeline in GitLab CI.

@@ -1,0 +1,84 @@
+---
+title: "Taking the Converge Cloud Pricing Calculator across two availability zones"
+slug: "pricing-calculator-multi-az"
+summary: "A public pricing calculator that launched on one server and now survives a zone failure, behind a load balancer, WAF and auto scaling."
+status: "live"
+role: "Creator and sole developer (frontend), delivery pipeline for the pricing API"
+period: "Feb 2026 to present"
+stack: ["Next.js", "React", "TypeScript", "Mantine", "GitLab CI", "Docker", "Load balancer", "WAF", "Auto scaling"]
+featured: true
+order: 2
+keyNumber:
+  value: "2"
+  label: "availability zones"
+liveUrl: "https://calculator.convergecloud.com"
+---
+
+## Context
+
+The [Converge Cloud Pricing Calculator](https://calculator.convergecloud.com) lets customers configure cloud products and get an instant price estimate. It's often the first thing a prospective customer touches, so it has to be fast, findable and always up. I built it and launched it in March 2026 on a single server.
+
+<Screenshot
+  name="calculator-estimate"
+  eager
+  alt="The pricing calculator for Cloud Virtual Machine. On the left are options for billing mode (monthly subscription, 1 month), region (Luzon) and availability zone, with the selected model and total fees of 31.00 USD above an Add to Estimate button. On the right, a My Estimate panel lists the chosen billing mode, region, model, quantity and storage, with a total of 31 USD."
+  caption="The public calculator with an example estimate."
+/>
+
+## Constraints
+
+- **One server meant one point of failure.** A server or zone outage would take the public calculator down.
+- **The platform offers two availability zones.**
+- **No managed shared cache was in place**, so servers couldn't easily share session data.
+- **The pricing API is my teammates' work.** My part was the frontend and the delivery side of the API: its pipeline and container image.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/pricing-calculator-multi-az.svg"
+  alt="Visitors reach a web application firewall, then a load balancer, which spreads traffic across an auto scaling group of identical servers in two availability zones. Each server runs the full stack: the server-rendered Next.js frontend and the pricing API, with pricing data seeded from git."
+/>
+
+**AWS equivalent:** AWS WAF in front of an Application Load Balancer, routing to an EC2 Auto Scaling group spread across two Availability Zones, with the pipeline in GitHub Actions or CodePipeline. A shared Redis would map to ElastiCache.
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| Server layout | Every server runs the full stack | Separate frontend and API tiers | Servers are identical, so any one can be replaced. **Cost:** the frontend and API can't scale separately. |
+| Rendering | Server-side rendering, with the server calling the pricing API directly | Rendering everything in the browser | Search engines can read the pages, and the server skips an extra network trip. **Cost:** the browser's API address is fixed at build time, so each environment needs its own build. |
+| Pricing data | Seeded from git | Edited in a shared database | Any server rebuilds identically. **Cost:** a price change needs a deploy. |
+| Saved estimates | 1-hour session affinity at the load balancer | A shared session store | It works with no new infrastructure. **Cost:** a visitor stays on one server for up to an hour. |
+
+</DecisionTable>
+
+## Results
+
+- **Live since March 2026**, across **two availability zones since October 2026**, with **auto scaling since November 2026**.
+- Behind a **load balancer and web application firewall**.
+- **CI/CD for both calculator repositories**: the frontend and the pricing API's pipeline and container image.
+- **SEO and accessibility built in**: sitemap, robots rules, Open Graph images and ARIA labels.
+- Lighthouse (December 2026, pricing page): desktop 98 performance, 100 accessibility, 100 best practices, 92 SEO. Mobile 91, 97, 100, 92.
+
+## What I'd do differently
+
+The servers don't share data, so saved estimates need a 1-hour session affinity that keeps a visitor on one server. A shared Redis would remove that tie. It's planned as part of the calculator's move to our Kubernetes platform, which is in testing.
+
+## Stack and my role
+
+Creator and sole developer of the frontend: Next.js, React, TypeScript, Mantine. I built the CI/CD for both repositories and the pricing API's container image. The API itself is my teammates' work.
+
+<ScreenshotPair
+  wide={{
+    name: "calculator-start",
+    alt: "The Product Pricing tab for Cloud Virtual Machine: region and availability zone selectors, filters for operating system and model type, and a table of models with their CPU cores, memory, hourly price and monthly list price in USD.",
+    caption: "Product pricing by model.",
+  }}
+  narrow={{
+    name: "calculator-mobile",
+    alt: "The pricing calculator on a phone screen: billing mode options, with a panel fixed to the bottom showing the selected model, total fees of 31.00 USD and an Add to Estimate button.",
+    caption: "The calculator on a phone.",
+  }}
+/>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1024 508">
+  <style>
+    .diagram text { font: 500 15px var(--font-geist-sans, system-ui), sans-serif; fill: var(--foreground, #1a1d23); text-anchor: middle; }
+    .diagram .start { text-anchor: start; }
+    .diagram .end { text-anchor: end; }
+    .diagram .note { font-size: 13px; font-weight: 400; fill: var(--muted, #586070); }
+    .diagram .box { fill: var(--background, #fff); stroke: var(--muted, #586070); stroke-width: 1.25; }
+    .diagram .group { fill: var(--surface, #f5f6f8); stroke: var(--muted, #586070); stroke-opacity: 0.5; }
+    .diagram .line { fill: none; stroke: var(--muted, #586070); stroke-width: 1.5; }
+    .diagram .dashed { stroke-dasharray: 5 4; }
+    .diagram .head { fill: var(--muted, #586070); }
+    .diagram .accent-box { fill: #1c4587; stroke: var(--accent, #1c4587); stroke-width: 1.25; }
+    .diagram .accent-line { fill: none; stroke: var(--accent, #1c4587); stroke-width: 3; }
+    .diagram text.on-accent { fill: #fff; }
+    .diagram text.accent-label { fill: var(--accent, #1c4587); font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="kubernetes-platform-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+  <!-- Staging cluster and zones -->
+  <rect class="group" x="302" y="82" width="721" height="425" rx="12"/>
+  <text class="start" x="322" y="108">Staging cluster</text>
+  <rect class="box dashed" x="322" y="122" width="330" height="365" rx="10"/>
+  <text class="start" x="338" y="147">Zone A</text>
+  <rect class="box dashed" x="672" y="122" width="331" height="365" rx="10"/>
+  <text class="end" x="987" y="147">Zone B</text>
+  <!-- Node pools spanning both zones -->
+  <rect class="group" x="338" y="165" width="649" height="60" rx="8"/>
+  <text class="start" x="352" y="200">Public workloads</text>
+  <rect class="box" x="493" y="177" width="64" height="36" rx="6"/>
+  <text class="note" x="525" y="199">pod</text>
+  <rect class="box" x="573" y="177" width="64" height="36" rx="6"/>
+  <text class="note" x="605" y="199">pod</text>
+  <rect class="box" x="687" y="177" width="64" height="36" rx="6"/>
+  <text class="note" x="719" y="199">pod</text>
+  <rect class="box" x="767" y="177" width="64" height="36" rx="6"/>
+  <text class="note" x="799" y="199">pod</text>
+  <rect class="group" x="338" y="241" width="649" height="60" rx="8"/>
+  <text class="start" x="352" y="276">Staff workloads</text>
+  <rect class="box" x="493" y="253" width="64" height="36" rx="6"/>
+  <text class="note" x="525" y="275">pod</text>
+  <rect class="box" x="573" y="253" width="64" height="36" rx="6"/>
+  <text class="note" x="605" y="275">pod</text>
+  <rect class="box" x="687" y="253" width="64" height="36" rx="6"/>
+  <text class="note" x="719" y="275">pod</text>
+  <rect class="box" x="767" y="253" width="64" height="36" rx="6"/>
+  <text class="note" x="799" y="275">pod</text>
+  <rect class="group dashed" x="338" y="317" width="649" height="60" rx="8"/>
+  <text class="start" x="352" y="352">Platform</text>
+  <text class="note start" x="493" y="352">CI runners and monitoring (planned)</text>
+  <!-- Control plane (accent on the Zone A pair) -->
+  <rect class="accent-box" x="338" y="397" width="142" height="46" rx="8"/>
+  <text class="on-accent" x="409" y="425">Control plane</text>
+  <rect class="accent-box" x="494" y="397" width="142" height="46" rx="8"/>
+  <text class="on-accent" x="565" y="425">Control plane</text>
+  <text class="note" x="487" y="468">losing Zone A loses quorum (accepted)</text>
+  <rect class="box" x="766" y="397" width="142" height="46" rx="8"/>
+  <text x="837" y="425">Control plane</text>
+  <!-- Traffic -->
+  <rect class="box" x="582" y="1" width="160" height="46" rx="8"/>
+  <text x="662" y="29">Load balancer</text>
+  <path class="line" d="M662 47V64"/>
+  <path class="line" marker-end="url(#kubernetes-platform-arrow)" d="M662 64H525V177"/>
+  <path class="line" marker-end="url(#kubernetes-platform-arrow)" d="M605 64V177"/>
+  <path class="line" marker-end="url(#kubernetes-platform-arrow)" d="M719 64V177"/>
+  <path class="line" marker-end="url(#kubernetes-platform-arrow)" d="M662 64H799V177"/>
+  <!-- Staging data -->
+  <rect class="box" x="1" y="241" width="140" height="60" rx="8"/>
+  <text x="71" y="276">Production data</text>
+  <path class="line" marker-end="url(#kubernetes-platform-arrow)" d="M141 271H302"/>
+  <text class="note" x="219" y="243">one-way storage copy,</text>
+  <text class="note" x="219" y="260">no network path</text>
+</svg>

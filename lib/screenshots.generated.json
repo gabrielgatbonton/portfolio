@@ -1,0 +1,50 @@
+{
+  "calculator-estimate": {
+    "width": 1942,
+    "height": 1213,
+    "widths": [
+      480,
+      720,
+      1080,
+      1440,
+      1942
+    ]
+  },
+  "calculator-start": {
+    "width": 1942,
+    "height": 1202,
+    "widths": [
+      480,
+      720,
+      1080
+    ]
+  },
+  "calculator-mobile": {
+    "width": 556,
+    "height": 1211,
+    "widths": [
+      320,
+      480
+    ]
+  },
+  "website-home": {
+    "width": 1942,
+    "height": 740,
+    "widths": [
+      325,
+      650,
+      960,
+      1120
+    ]
+  },
+  "website-product": {
+    "width": 1942,
+    "height": 740,
+    "widths": [
+      325,
+      650,
+      960,
+      1120
+    ]
+  }
+}

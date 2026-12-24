@@ -1,0 +1,67 @@
+## The short version
+
+This site is a static Next.js export, served from a private S3 bucket through CloudFront. The site's AWS infrastructure is defined in Terraform, and every merge to `main` builds and deploys the site through GitHub Actions, signing in to AWS with short-lived OIDC credentials. The contact form posts to a small API on the same domain: API Gateway, one Lambda function and SES. There are no servers to patch and no long-lived AWS keys anywhere.
+
+I built it the way I'd want a client's static site built: private by default, reproducible, cheap, and boring to operate.
+
+## Architecture
+
+<Diagram
+  src="/diagrams/how-this-site-is-built.svg"
+  alt="A visitor's browser looks up the domain in Route 53, then sends an HTTPS request to CloudFront, which uses a TLS certificate from ACM. A CloudFront Function redirects www to the apex domain and rewrites clean URLs to index.html files, a response headers policy adds security headers, and CloudFront reads from a private S3 bucket through Origin Access Control. Separately, a merge to main starts GitHub Actions, which signs in to AWS through OIDC, uploads the build to S3 and invalidates the CloudFront cache. The contact form posts to /api/contact on the same domain. CloudFront passes /api/* to an API Gateway HTTP API, which runs a Lambda function that validates the message and sends it to me through SES. Route 53 also holds the DKIM records that let SES sign that email. Terraform, with state in its own S3 bucket, defines these AWS resources."
+/>
+
+## Key decisions and trade-offs
+
+<DecisionTable>
+
+| Decision | Chosen | Not chosen | Why, and what it costs |
+| --- | --- | --- | --- |
+| Rendering | Static export (`output: 'export'`) | Server-side rendering on Lambda or a container | A portfolio has no per-request data. Static files are faster, cheaper and have nothing to patch. **Cost:** no server features, so the contact form needs its own small API. |
+| Bucket access | Private bucket, read only by CloudFront through Origin Access Control | S3 static website hosting with a public bucket | Nothing in the bucket is reachable except through the CDN, so headers, caching and HTTPS always apply. **Cost:** a private bucket can't turn `/about/` into its index page, so a CloudFront Function has to rewrite clean URLs. |
+| Clean URLs | A CloudFront Function rewrites `/about` to `/about/index.html` | Lambda@Edge, or `.html` in every link | Runs at every edge location and costs far less per request than Lambda@Edge. **Cost:** page requests run through a function, which is one more piece to test and deploy. |
+| Domain and TLS | Route 53 domain, ACM certificate in `us-east-1` validated by DNS, `www` redirects to the apex in the CloudFront Function | A second bucket and distribution just to redirect `www` | The function already runs on page requests, so the redirect adds nothing to run. CloudFront only accepts ACM certificates from `us-east-1`, and DNS validation lets ACM renew the certificate by itself. **Cost:** the rest of the site runs in `ap-southeast-1`, so Terraform needs a second AWS provider just for the certificate. |
+| Caching | Hashed assets cached for a year as immutable. HTML cached for 60 seconds | One cache time for everything | Hashed file names change whenever their content changes, so they can be cached forever. Short HTML caching means a deploy shows up within a minute. **Cost:** a page can be up to 60 seconds out of date, so every deploy also invalidates the cache. |
+| Security headers | A CloudFront response headers policy: CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy | Meta tags in the HTML | Headers apply to every response, including files that aren't HTML. **Cost:** the CSP lives in Terraform, so changing it means an infrastructure apply, not a site deploy. |
+| Deploy credentials | GitHub OIDC: the workflow gets short-lived credentials for one role, trusted only for `main` in this repository | Access keys stored as GitHub secrets | Nothing to leak or rotate. The role can only list, upload to and delete from this bucket, and invalidate this distribution. `--delete` needs the delete permission. **Cost:** the trust policy is tied to this repository's IDs and the `main` branch, so a re-created repository needs a Terraform change, and the workflow can't use a deploy environment without changing the role's trust policy too. |
+| Infrastructure | Terraform in two stacks: a bootstrap stack for the state bucket, and the site stack | Clicking it together in the console | Every site resource is reviewed as code and can be rebuilt. **Cost:** the state bucket must exist before it can hold state, so the bootstrap stack's first run starts with local state and is moved by hand. |
+| State locking | S3 native locking (`use_lockfile`) | A DynamoDB lock table | One less resource to run, now that Terraform supports locking in S3 directly. **Cost:** it needs Terraform 1.10 or later. |
+| Contact form | `/api/*` on the same CloudFront distribution, to an API Gateway HTTP API, a Lambda function and SES | A third-party form service, or the API on its own subdomain | Same origin means no CORS, no second certificate, and the same security headers. Nobody else sees the messages. HTTP API throttling and the account's Lambda concurrency limit cap abuse. SES stays in the sandbox, so the function can only email me. **Cost:** the API's own `execute-api` URL still bypasses CloudFront, and HTTP APIs can't use WAF. |
+
+</DecisionTable>
+
+## Deploy order
+
+Each deploy uploads in a deliberate order:
+
+1. **Hashed assets first** (`_next/static`), with a one-year immutable cache.
+2. **Pages second**, with a 60-second cache and `--delete`, which removes pages that are no longer in the build but never touches old assets.
+3. **Invalidate the CloudFront cache.**
+
+New pages never point at assets that aren't uploaded yet, and a visitor holding an older page can still load its assets.
+
+## Security
+
+- The bucket blocks all public access. Only this CloudFront distribution can read it.
+- The deploy role's trust policy names this repository and the `main` branch, using GitHub's immutable owner and repository IDs, so a renamed or re-created repository can't assume it.
+- Terraform state lives in a versioned, encrypted bucket that only accepts TLS and is protected from accidental deletion by Terraform (`prevent_destroy`).
+- The contact function's role can only send email from `no-reply@` this domain to my own address, and write its own logs. It never logs names, addresses or messages, and its logs are kept for 14 days.
+- People sign in through IAM Identity Center, and the deploy uses short-lived OIDC credentials. No access keys are used anywhere.
+- Account-level setup (IAM Identity Center and a budget alert) was done once in the console.
+
+## Cost
+
+Designed to cost under $1 a month, plus the domain.
+
+- **Route 53 hosted zone:** about $0.50 a month.
+- **Domain registration:** about $16 a year for the `.com`, renewed automatically.
+- **DNS queries:** free, because the records are aliases to CloudFront.
+- **S3 and CloudFront:** cents a month at current traffic.
+- **Contact form:** effectively nothing at a few messages a month. API Gateway charges per million requests, SES per thousand emails, and Lambda's free tier covers the function.
+
+A monthly AWS budget alert warns me early if that changes.
+
+## What I'd change or add next
+
+- **Move SES out of the sandbox** if the form ever needs to send to anyone but me, such as a confirmation email to the visitor.
+- **Preview deploys for pull requests**, so content can be reviewed on a real URL before it merges.

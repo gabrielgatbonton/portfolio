@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1024 382">
+  <style>
+    .diagram text { font: 500 15px var(--font-geist-sans, system-ui), sans-serif; fill: var(--foreground, #1a1d23); text-anchor: middle; }
+    .diagram .start { text-anchor: start; }
+    .diagram .end { text-anchor: end; }
+    .diagram .note { font-size: 13px; font-weight: 400; fill: var(--muted, #586070); }
+    .diagram .box { fill: var(--background, #fff); stroke: var(--muted, #586070); stroke-width: 1.25; }
+    .diagram .group { fill: var(--surface, #f5f6f8); stroke: var(--muted, #586070); stroke-opacity: 0.5; }
+    .diagram .line { fill: none; stroke: var(--muted, #586070); stroke-width: 1.5; }
+    .diagram .dashed { stroke-dasharray: 5 4; }
+    .diagram .head { fill: var(--muted, #586070); }
+    .diagram .accent-box { fill: #1c4587; stroke: var(--accent, #1c4587); stroke-width: 1.25; }
+    .diagram .accent-line { fill: none; stroke: var(--accent, #1c4587); stroke-width: 3; }
+    .diagram text.on-accent { fill: #fff; }
+    .diagram text.accent-label { fill: var(--accent, #1c4587); font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="pricing-calculator-multi-az-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="head" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+  <!-- Auto scaling group (accent) -->
+  <rect class="group" x="552" y="2" width="470" height="378" rx="12"/>
+  <rect class="accent-line" x="552" y="2" width="470" height="378" rx="12"/>
+  <text class="start accent-label" x="572" y="30">Auto scaling group</text>
+  <!-- Zone A -->
+  <rect class="group dashed" x="572" y="46" width="430" height="147" rx="10"/>
+  <text class="start" x="588" y="72">Zone A</text>
+  <rect class="box" x="588" y="88" width="191" height="84" rx="8"/>
+  <text x="683" y="126">Next.js (SSR)</text>
+  <text x="683" y="145">+ pricing API</text>
+  <rect class="box" x="795" y="88" width="191" height="84" rx="8"/>
+  <text x="890" y="126">Next.js (SSR)</text>
+  <text x="890" y="145">+ pricing API</text>
+  <!-- Zone B -->
+  <rect class="group dashed" x="572" y="213" width="430" height="147" rx="10"/>
+  <text class="start" x="588" y="239">Zone B</text>
+  <rect class="box" x="588" y="255" width="191" height="84" rx="8"/>
+  <text x="683" y="293">Next.js (SSR)</text>
+  <text x="683" y="312">+ pricing API</text>
+  <rect class="box" x="795" y="255" width="191" height="84" rx="8"/>
+  <text x="890" y="293">Next.js (SSR)</text>
+  <text x="890" y="312">+ pricing API</text>
+  <!-- Request path -->
+  <rect class="box" x="1" y="173" width="110" height="60" rx="8"/>
+  <text x="56" y="208">Visitor</text>
+  <rect class="box" x="171" y="173" width="110" height="60" rx="8"/>
+  <text x="226" y="208">WAF</text>
+  <rect class="box" x="341" y="173" width="140" height="60" rx="8"/>
+  <text x="411" y="208">Load balancer</text>
+  <path class="line" marker-end="url(#pricing-calculator-multi-az-arrow)" d="M111 203H171"/>
+  <path class="line" marker-end="url(#pricing-calculator-multi-az-arrow)" d="M281 203H341"/>
+  <path class="line" marker-end="url(#pricing-calculator-multi-az-arrow)" d="M481 203H516V120H572"/>
+  <path class="line" marker-end="url(#pricing-calculator-multi-az-arrow)" d="M516 203V286H572"/>
+  <!-- Side note -->
+  <rect class="line dashed" x="251" y="322" width="230" height="40" rx="8"/>
+  <text class="note" x="366" y="346">Pricing data seeded from git</text>
+  <path class="line dashed" d="M481 342H550"/>
+</svg>
