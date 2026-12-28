@@ -11,6 +11,19 @@ order: 2
 keyNumber:
   value: "2"
   label: "availability zones"
+glance:
+  problem: "The public pricing calculator ran on one server, so one failure would take it offline."
+  did: "Moved it across two availability zones, with a load balancer, a web application firewall and auto scaling."
+  results:
+    - label: "Availability zones"
+      before: "1"
+      after: "2"
+    - label: "Servers"
+      before: "One fixed"
+      after: "Auto scaling group"
+    - label: "Desktop Lighthouse performance"
+      after: "98"
+  role: "Sole frontend developer. Built the CI/CD. The pricing API is my teammates' work."
 liveUrl: "https://calculator.convergecloud.com"
 ---
 

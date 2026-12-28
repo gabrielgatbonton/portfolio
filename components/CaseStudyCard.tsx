@@ -5,7 +5,7 @@ import { StatusBadge } from "./StatusBadge";
 
 type CaseStudyCardProps = {
   study: CaseStudyFrontmatter;
-  /** Home has its own key numbers section, so it hides the card's. */
+  /** Home has its own before and after section, so it hides the card's. */
   showKeyNumber?: boolean;
   /** h2 where the cards sit directly under the page's h1, h3 under a section's h2. */
   headingLevel?: "h2" | "h3";

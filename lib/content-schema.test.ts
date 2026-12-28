@@ -21,6 +21,12 @@ const valid = {
   featured: false,
   order: 1,
   keyNumber: { value: "93", label: "resources" },
+  glance: {
+    problem: "What was wrong.",
+    did: "What I did.",
+    results: [{ label: "Logins", before: "3", after: "1" }],
+    role: "Sole developer.",
+  },
 };
 
 describe("caseStudyFrontmatterSchema", () => {
@@ -65,6 +71,44 @@ describe("keyNumber", () => {
     expect(
       caseStudyFrontmatterSchema.safeParse({ ...valid, keyNumber: { value: "93" } }).success,
     ).toBe(false);
+  });
+});
+
+describe("glance", () => {
+  const withGlance = (glance: unknown) =>
+    caseStudyFrontmatterSchema.safeParse({ ...valid, glance }).success;
+  const { glance } = valid;
+  const result = glance.results[0];
+
+  it("is required", () => {
+    const { glance: _omit, ...missing } = valid;
+    void _omit;
+    expect(() => parseFrontmatter(caseStudyFrontmatterSchema, missing, "x.mdx")).toThrow(/glance/);
+  });
+
+  it("needs a non-empty problem, did, role and results", () => {
+    for (const field of ["problem", "did", "role", "results"]) {
+      expect(withGlance({ ...glance, [field]: undefined })).toBe(false);
+      expect(withGlance({ ...glance, [field]: "" })).toBe(false);
+    }
+  });
+
+  it("takes 1 to 3 results", () => {
+    for (const [count, ok] of [[0, false], [1, true], [3, true], [4, false]] as const) {
+      expect(withGlance({ ...glance, results: Array(count).fill(result) })).toBe(ok);
+    }
+  });
+
+  it("lets a result leave out before, but not label or after", () => {
+    expect(withGlance({ ...glance, results: [{ label: "Tests", after: "2,900" }] })).toBe(true);
+    expect(withGlance({ ...glance, results: [{ label: "Tests", before: "0" }] })).toBe(false);
+    expect(withGlance({ ...glance, results: [{ before: "3", after: "1" }] })).toBe(false);
+    expect(withGlance({ ...glance, results: [{ ...result, before: "" }] })).toBe(false);
+  });
+
+  it("rejects unknown keys", () => {
+    expect(withGlance({ ...glance, extra: "x" })).toBe(false);
+    expect(withGlance({ ...glance, results: [{ ...result, extra: "x" }] })).toBe(false);
   });
 });
 

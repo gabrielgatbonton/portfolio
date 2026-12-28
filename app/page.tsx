@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Portrait } from "@/components/Portrait";
 import { getAllCaseStudies } from "@/lib/content";
@@ -10,23 +11,31 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-/** Confirmed figures only. */
-const keyNumbers = [
+/** Confirmed figures only. Each tile links to its case study. */
+const changes = [
   {
-    figure: "93",
-    label: "production resources brought under Terraform, with zero rebuilds and no downtime",
+    before: "2–4 hours",
+    after: "10–30 minutes",
+    label: "Typical infrastructure change (estimate)",
+    caseStudy: "terraform-import",
   },
   {
-    figure: "2",
-    label: "availability zones behind the live pricing calculator, with a WAF and auto scaling",
+    before: "Up to 1 hour",
+    after: "Under 20 minutes",
+    label: "Releasing an update",
+    caseStudy: "operations-platform",
   },
   {
-    figure: "~20",
-    label: "staff across three divisions using the operations platform I built, every day",
+    before: "3 separate logins",
+    after: "1 sign-in",
+    label: "Internal tools for about 20 staff",
+    caseStudy: "operations-platform",
   },
   {
-    figure: "90%",
-    label: "fewer database queries per request, from 60 to 6, on the status system's busiest endpoint",
+    before: "60 queries",
+    after: "6 queries",
+    label: "Busiest status system endpoint (built, not deployed yet)",
+    caseStudy: "status-page",
   },
 ];
 
@@ -40,13 +49,16 @@ export default async function Home() {
         className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:gap-10"
       >
         <div className="min-w-0 flex-1">
+          <p className="mb-3 text-sm text-muted">
+            <span className="block">Software Engineer, Converge Cloud</span>{" "}
+            <span className="block">Working toward Cloud Solutions Architect</span>
+          </p>
           <h1 id="intro" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             I came to build software. I stayed to design the cloud it runs on.
           </h1>
           <p className="mt-6 text-lg text-muted">
-            I&apos;m Gabriel, a software engineer on Converge Cloud, a Philippine public cloud. I build
-            and run production systems, and I design them to stay up and stay affordable. I&apos;m
-            working toward Cloud Solutions Architect.
+            I&apos;m Gabriel. I build and run production systems on a Philippine public cloud, and I
+            design them to stay up and stay affordable.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li>
@@ -81,6 +93,29 @@ export default async function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="before-after" className="mt-16">
+        <h2 id="before-after" className="text-xl font-semibold">
+          Before and after
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          {changes.map((c) => (
+            <li
+              key={c.label}
+              className="relative flex flex-col gap-3 rounded-lg border border-border p-4 transition-colors hover:border-accent"
+            >
+              <h3 className="text-sm">
+                <Link href={`/case-studies/${c.caseStudy}/`} className="after:absolute after:inset-0">
+                  {c.label}
+                </Link>
+              </h3>
+              <div className="text-lg">
+                <BeforeAfter before={c.before} after={c.after} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="featured" className="mt-16">
         <div className="flex items-baseline justify-between">
           <h2 id="featured" className="text-xl font-semibold">
@@ -95,20 +130,6 @@ export default async function Home() {
             <CaseStudyCard key={s.slug} study={s} showKeyNumber={false} />
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="numbers" className="mt-16">
-        <h2 id="numbers" className="text-xl font-semibold">
-          Key numbers
-        </h2>
-        <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          {keyNumbers.map((n) => (
-            <div key={n.figure} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-sm text-muted">{n.label}</dt>
-              <dd className="font-mono text-3xl font-semibold text-accent">{n.figure}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </>
   );

@@ -11,6 +11,18 @@ order: 5
 keyNumber:
   value: "5 to 1"
   label: "deployment patterns, by design"
+glance:
+  problem: "Ten services, five different ways to deploy them."
+  did: "Designed one cluster per environment and built staging."
+  results:
+    - label: "Ways to deploy"
+      before: "5"
+      after: "1 (planned)"
+    - label: "Backup restore"
+      after: "Tested"
+    - label: "Network isolation"
+      after: "Tested on every node pool"
+  role: "Architect and lead engineer."
 ---
 
 ## Context

@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Portrait } from "@/components/Portrait";
+import { ToolList, type Tool } from "@/components/ToolList";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -9,33 +11,92 @@ export const metadata = pageMetadata({
   path: "/about/",
 });
 
-const principles = [
+const habits = [
   {
-    title: "Plan for failure first.",
-    body: "I ask what breaks when a server, a zone or a dependency goes away.",
+    title: "I start things.",
+    body: (
+      <>
+        The <TextLink href="/case-studies/status-page/">status page system</TextLink> began as my own
+        initiative: the public page, the staff screens and the backend.
+      </>
+    ),
   },
   {
-    title: "Expose as little as possible.",
-    body: "Private systems stay private, and each part gets only the access it needs.",
+    title: "I go past my job title.",
+    body: "I was hired as a software engineer. I also design cloud architectures for projects led by company leadership.",
   },
   {
-    title: "Choose the simplest thing that meets the need.",
-    body: "Every extra service is one more thing to run and pay for.",
-  },
-  {
-    title: "Make changes reviewable.",
-    body: "Infrastructure lives in code, and nothing is applied without a plan someone has read.",
+    title: "I test before I claim.",
+    body: (
+      <>
+        I restored a real backup before calling the{" "}
+        <TextLink href="/case-studies/kubernetes-platform/">Kubernetes</TextLink> recovery plan tested,
+        and reading every plan caught four problems during the{" "}
+        <TextLink href="/case-studies/terraform-import/">Terraform import</TextLink>.
+      </>
+    ),
   },
 ];
 
+const principles = [
+  {
+    title: "Plan for failure first.",
+    body: (
+      <>
+        The <TextLink href="/case-studies/pricing-calculator-multi-az/">pricing calculator</TextLink>{" "}
+        survives losing a zone.
+      </>
+    ),
+  },
+  {
+    title: "Expose as little as possible.",
+    body: (
+      <>
+        The public <TextLink href="/case-studies/status-page/">status page</TextLink> never exposes its
+        backend.
+      </>
+    ),
+  },
+  {
+    title: "Choose the simplest thing that meets the need.",
+    body: (
+      <>
+        <TextLink href="/how-this-site-is-built/">This site</TextLink> is static, so no server sits
+        idle, which saves both money and energy.
+      </>
+    ),
+  },
+  {
+    title: "Make changes reviewable.",
+    body: (
+      <>
+        Nothing is applied to <TextLink href="/case-studies/terraform-import/">production</TextLink>{" "}
+        without a plan someone has read.
+      </>
+    ),
+  },
+];
+
+/** Icons are in assets/icons. AWS has no icon because AWS restricts how its logo is used. */
+const tools: Tool[] = [
+  { name: "TypeScript", icon: "typescript" },
+  { name: "React", icon: "react" },
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "Python", icon: "python" },
+  { name: "Django", icon: "django" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "Terraform", icon: "terraform" },
+  { name: "Kubernetes", icon: "kubernetes", note: "(in testing)" },
+  { name: "GitHub Actions", icon: "githubactions" },
+  { name: "GitLab CI/CD", icon: "gitlab" },
+  { name: "AWS" },
+];
+
 const timeline = [
-  { date: "Sept 2022", dateTime: "2022-09", text: "Frontend Developer Intern, ICT Development Unit, Angeles City" },
   { date: "May 2025", dateTime: "2025-05", text: "BS Computer Science, Magna Cum Laude, Systems Plus College Foundation" },
   { date: "July 2025", dateTime: "2025-07", text: "Joined Converge ICT Solutions, Converge Cloud" },
   { date: "Oct 2025", dateTime: "2025-10", text: "Official Converge Cloud website live" },
-  { date: "Jan 2026", dateTime: "2026-01", text: "Internal operations platform in use" },
   { date: "Mar 2026", dateTime: "2026-03", text: "Public pricing calculator live" },
-  { date: "Oct 2026", dateTime: "2026-10", text: "Calculator running across two availability zones" },
   { date: "Nov 2026", dateTime: "2026-11", text: "93 production resources under Terraform" },
   { date: "Dec 2026", dateTime: "2026-12", text: "Kubernetes staging cluster built; this site launched on AWS" },
   { date: "Next, Feb 2027", dateTime: "2027-02", text: "AWS Certified Cloud Practitioner (target)", next: true },
@@ -69,6 +130,26 @@ const skills = [
   },
 ];
 
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="text-accent underline underline-offset-[3px]">
+      {children}
+    </Link>
+  );
+}
+
+function PointList({ points }: { points: { title: string; body: ReactNode }[] }) {
+  return (
+    <ul className="mt-4 grid gap-4 leading-7">
+      {points.map((p) => (
+        <li key={p.title} className="border-l-2 border-accent pl-4">
+          <strong className="font-semibold">{p.title}</strong> {p.body}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -88,62 +169,68 @@ export default function AboutPage() {
           </h2>
           <div className="prose-doc mt-4">
             <p>
-              I wanted to be a software engineer, and I thought that meant programming. I&apos;d
-              interned as a frontend developer through college, finished my Computer Science degree
-              in 2025, and expected my first job to be more of the same.
+              I wanted to be a software engineer, and I thought that meant programming. After my
+              Computer Science degree in 2025, I was referred to a cloud role at Converge ICT
+              Solutions. I knew nothing about cloud.
             </p>
             <p>
-              Then I was referred to Converge ICT Solutions and applied for a role in its Converge
-              Cloud group: Cloud Platform and Management Software Engineer. Cloud computing was at
-              the core of the job, and I knew nothing about it.
+              I soon saw that programming is only the tip of the iceberg. Under every app are
+              networks, servers, security and costs, and someone has to decide how they fit together.
+              I learned that by owning systems end to end on Converge Cloud, a local, sovereign public
+              cloud in the Philippines.
             </p>
             <p>
-              It didn&apos;t take long to see that programming is only the tip of the iceberg. Under
-              every app I&apos;d written were networks, servers, security, deployments and costs, and
-              someone had to decide how all of it fits together and what happens when a part fails.
-            </p>
-            <p>
-              I couldn&apos;t have picked a better place to learn that. Converge Cloud is a local,
-              sovereign public cloud, run in the Philippines. On a team of three engineers, guided by
-              our managers, each of us owns our systems end to end, so I learned the cloud by being
-              responsible for things running on it.
-            </p>
-            <p>
-              Somewhere along the way I fell in love with it. I still love building software, and now
-              I want to design what it runs on. That&apos;s why I&apos;m working toward becoming a
-              Cloud Solutions Architect.
+              I still love building software. Now I also want to design what it runs on.
             </p>
           </div>
         </section>
 
-        <section aria-labelledby="now">
-          <h2 id="now" className="text-xl font-semibold">
-            What I do now
+        <section aria-labelledby="next">
+          <h2 id="next" className="text-xl font-semibold">
+            Where I&apos;m going
           </h2>
           <div className="prose-doc mt-4">
             <p>
-              I build and run Converge Cloud&apos;s public sites and internal tools, and I design
-              cloud architectures for projects led by company leadership. I like making the case for
-              a design as much as drawing it: what it solves, what it costs, and what we give up.
-            </p>
-            <p>
-              What I want to do more of is help companies move their everyday work to the cloud, for
-              the right reasons and at a sensible cost.
+              I want to be a Solutions Architect whose cloud designs are used well beyond the
+              Philippines, and to be known for solutions that make technology more useful to people.
+              I also want to grow into AI engineering along the way.
             </p>
           </div>
+        </section>
+
+        <section aria-labelledby="work">
+          <h2 id="work" className="text-xl font-semibold">
+            How I work
+          </h2>
+          <PointList points={habits} />
         </section>
 
         <section aria-labelledby="design">
           <h2 id="design" className="text-xl font-semibold">
             How I design
           </h2>
-          <ul className="mt-4 grid gap-4 leading-7">
-            {principles.map((p) => (
-              <li key={p.title} className="border-l-2 border-accent pl-4">
-                <strong className="font-semibold">{p.title}</strong> {p.body}
-              </li>
+          <p className="mt-4 leading-7">
+            These aren&apos;t my inventions. They&apos;re common practice, and they line up with the
+            AWS Well-Architected Framework. What matters is applying them:
+          </p>
+          <PointList points={principles} />
+        </section>
+
+        <section aria-labelledby="skills">
+          <h2 id="skills" className="text-xl font-semibold">
+            Main tools and skills
+          </h2>
+          <h3 className="mt-6 mb-4 font-semibold">Main tools</h3>
+          <ToolList tools={tools} />
+          <h3 className="mt-8 font-semibold">Skills by layer</h3>
+          <dl className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {skills.map((s) => (
+              <div key={s.layer}>
+                <dt className="font-mono text-xs uppercase tracking-wide text-muted">{s.layer}</dt>
+                <dd className="mt-1.5 leading-7">{s.items.join(", ")}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </section>
 
         <section aria-labelledby="timeline">
@@ -166,20 +253,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section aria-labelledby="skills">
-          <h2 id="skills" className="text-xl font-semibold">
-            Skills by layer
-          </h2>
-          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {skills.map((s) => (
-              <div key={s.layer}>
-                <dt className="font-mono text-xs uppercase tracking-wide text-muted">{s.layer}</dt>
-                <dd className="mt-1.5 leading-7">{s.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         <section aria-labelledby="learning">

@@ -11,6 +11,19 @@ order: 1
 keyNumber:
   value: "93"
   label: "production resources under code, zero rebuilds"
+glance:
+  problem: "Production was built by hand in a console, so changes were slow and hard to review."
+  did: "Wrote code to match what was running and imported it, without recreating anything."
+  results:
+    - label: "Typical change"
+      before: "2–4 hours"
+      after: "10–30 minutes (estimate)"
+    - label: "Resources in code"
+      before: "0"
+      after: "93"
+    - label: "Rebuilds and downtime during the import"
+      after: "None"
+  role: "Creator and sole developer."
 ---
 
 ## Context
