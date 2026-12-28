@@ -5,7 +5,7 @@ import { Glance } from "./Glance";
 const html = renderToStaticMarkup(
   <Glance
     glance={{
-      problem: "Three logins.",
+      start: "Three logins.",
       did: "Built one app.",
       results: [
         { label: "Logins", before: "3", after: "1" },
@@ -18,9 +18,9 @@ const html = renderToStaticMarkup(
 const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 describe("Glance", () => {
-  it("shows the problem, what I did, the results and my role, in that order", () => {
+  it("shows the starting point, what I did, the results and my role, in that order", () => {
     expect(text).toMatch(
-      /At a glance.*Problem Three logins\..*What I did Built one app\..*Results.*My role Lead developer\./,
+      /At a glance.*Starting point Three logins\..*What I did Built one app\..*Results.*My role Lead developer\./,
     );
   });
 

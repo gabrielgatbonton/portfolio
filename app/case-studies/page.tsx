@@ -1,5 +1,6 @@
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { PageHeader } from "@/components/PageHeader";
+import { StatusKey } from "@/components/StatusBadge";
 import { getAllCaseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -16,7 +17,9 @@ export default async function CaseStudiesPage() {
       <PageHeader
         title="Case studies"
         lead="How I designed each system: the constraints, the decisions and trade-offs, and the results."
-      />
+      >
+        <StatusKey />
+      </PageHeader>
       <div className="grid gap-4">
         {studies.map((s) => (
           <CaseStudyCard key={s.slug} study={s} headingLevel="h2" />

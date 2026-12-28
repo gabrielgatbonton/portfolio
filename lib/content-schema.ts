@@ -22,7 +22,7 @@ const onlyWhenLive = (field: string) => ({
 /** The "At a glance" box. A result with a `before` is shown as before → after. */
 const glanceSchema = z
   .object({
-    problem: z.string().min(1),
+    start: z.string().min(1),
     did: z.string().min(1),
     results: z
       .array(

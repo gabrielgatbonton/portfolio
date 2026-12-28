@@ -53,7 +53,7 @@ An "At a glance" box (from the `glance` frontmatter) comes directly under the ti
 6. What I'd do differently: one honest paragraph.
 7. Stack and my role.
 
-Frontmatter: `title`, `slug`, `summary` (one-line outcome), `status` (`live` | `built` | `in-testing` | `to-build`), `role`, `period`, `stack[]`, `featured`, `order`, `keyNumber` (`value` and `label`: one confirmed figure shown on the case study card), `glance` (`problem`, `did`, `role`, and 1 to 3 `results`, each with `label`, `after` and an optional `before`; mark planned or estimated values in the text), and `liveUrl` (only for live public products). Each card also shows a preview of `public/diagrams/<slug>.svg`.
+Frontmatter: `title`, `slug`, `summary` (one-line outcome), `status` (`live` | `built` | `in-testing` | `to-build`), `role`, `period`, `stack[]`, `featured`, `order`, `keyNumber` (`value` and `label`: one confirmed figure shown on the case study card), `glance` (`start` (shown as "Starting point"), `did`, `role`, and 1 to 3 `results`, each with `label`, `after` and an optional `before`; mark planned or estimated values in the text), and `liveUrl` (only for live public products). Each card also shows a preview of `public/diagrams/<slug>.svg`.
 
 Work card frontmatter (`content/work/*.mdx`): `title`, `slug`, `summary`, `status`, `area`, `stack[]`, `order`, and optional `caseStudy` (a case study slug). The build fails if `caseStudy` names a case study that doesn't exist. Within each area, cards with a case study come first.
 
@@ -65,7 +65,7 @@ Work card frontmatter (`content/work/*.mdx`): `title`, `slug`, `summary`, `statu
 - Calm and doc-like: single reading column (~70ch) with wide breakouts for diagrams; generous whitespace.
 - Light and dark mode. One accent: navy close to `#1c4587` (matches the CV).
 - Diagrams: one consistent SVG style; accent marks "the part I built"; official AWS icons on AWS views only.
-- Status badges: Live, Built, In testing, To build.
+- Status badges: Live (green), In testing (amber), Built (blue), To build (neutral). Always show the word; text contrast at least 4.5:1 in light and dark. The Case studies and Work pages show a one-line key under the intro. These are the only colors besides the accent.
 - Minimal motion: hover states only. Respect `prefers-reduced-motion`.
 - Accessibility: WCAG 2.2 AA, semantic headings, alt text on every diagram describing the architecture.
 - Budgets: Lighthouse 95+ in all four categories; keep JS small (prefer Server Components at build time).

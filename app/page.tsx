@@ -32,9 +32,9 @@ const changes = [
     caseStudy: "operations-platform",
   },
   {
-    before: "60 queries",
-    after: "6 queries",
-    label: "Busiest status system endpoint (built, not deployed yet)",
+    before: "60",
+    after: "6",
+    label: "Database queries per request, busiest endpoint (status system, not deployed yet)",
     caseStudy: "status-page",
   },
 ];

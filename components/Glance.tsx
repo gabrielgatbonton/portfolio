@@ -14,7 +14,7 @@ export function Glance({ glance }: { glance: CaseStudyFrontmatter["glance"] }) {
         At a glance
       </h2>{" "}
       <dl className="mt-3 grid gap-x-6 gap-y-1 leading-normal sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-3 [&>dd]:mb-2 sm:[&>dd]:mb-0">
-        <dt className={term}>Problem</dt> <dd>{glance.problem}</dd>{" "}
+        <dt className={term}>Starting point</dt> <dd>{glance.start}</dd>{" "}
         <dt className={term}>What I did</dt> <dd>{glance.did}</dd>{" "}
         <dt className={term}>Results</dt>{" "}
         <dd>

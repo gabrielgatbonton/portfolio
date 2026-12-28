@@ -22,7 +22,7 @@ const valid = {
   order: 1,
   keyNumber: { value: "93", label: "resources" },
   glance: {
-    problem: "What was wrong.",
+    start: "Where it started.",
     did: "What I did.",
     results: [{ label: "Logins", before: "3", after: "1" }],
     role: "Sole developer.",
@@ -86,8 +86,8 @@ describe("glance", () => {
     expect(() => parseFrontmatter(caseStudyFrontmatterSchema, missing, "x.mdx")).toThrow(/glance/);
   });
 
-  it("needs a non-empty problem, did, role and results", () => {
-    for (const field of ["problem", "did", "role", "results"]) {
+  it("needs a non-empty start, did, role and results", () => {
+    for (const field of ["start", "did", "role", "results"]) {
       expect(withGlance({ ...glance, [field]: undefined })).toBe(false);
       expect(withGlance({ ...glance, [field]: "" })).toBe(false);
     }
