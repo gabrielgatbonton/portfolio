@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Portrait } from "@/components/Portrait";
+import { siteCard, sortCards } from "@/lib/cards";
 import { getAllCaseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -40,7 +41,7 @@ const changes = [
 ];
 
 export default async function Home() {
-  const featured = (await getAllCaseStudies()).filter((s) => s.featured).slice(0, 3);
+  const featured = sortCards([...(await getAllCaseStudies()), siteCard]).filter((s) => s.featured);
 
   return (
     <>
@@ -57,8 +58,15 @@ export default async function Home() {
             I came to build software. I stayed to design the cloud it runs on.
           </h1>
           <p className="mt-6 text-lg text-muted">
-            I&apos;m Gabriel. I build and run production systems on a Philippine public cloud, and I
-            design them to stay up and stay affordable.
+            I&apos;m Gabriel. I build and run production systems on Converge Cloud, a Philippine
+            public cloud, and I design them to stay up and stay affordable.{" "}
+            <Link
+              href="/how-this-site-is-built/"
+              className="text-accent underline underline-offset-4"
+            >
+              This site runs on AWS
+            </Link>
+            , built with Terraform.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li>

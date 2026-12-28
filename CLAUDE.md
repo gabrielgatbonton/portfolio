@@ -34,10 +34,10 @@ contact-api/         Lambda for the contact form (TypeScript)
 ```
 
 ## Pages
-- Home: role line and one-line positioning, four "Before and after" tiles that link to case studies, 3 featured case studies, links to resume, LinkedIn, GitHub, contact.
-- Case studies: 4 to 6 deep write-ups (template below).
+- Home: role line and a short intro that links to How this site is built, four "Before and after" tiles that link to case studies, the 4 featured cards (the first four on the Case studies page), links to resume, LinkedIn, GitHub, contact.
+- Case studies: 4 to 6 deep write-ups (template below), plus a card for How this site is built (`siteCard` in `lib/cards.ts`). Order: pricing calculator, this site on AWS, Terraform import, status page, operations platform, Kubernetes. `order` sets it, and only the first four are `featured`.
 - Work: the full project list: systems Gabriel has built or helped build, grouped by area. A card with a case study links to it ("Read the case study").
-- About, in this order: how Gabriel got here, where he's going, how he works, how he designs, main tools (icons from Simple Icons, copied into `assets/icons/`; AWS is text only) and skills by layer (no levels or ratings), a timeline, and current AWS study. The 2025 CS degree and Magna Cum Laude appear in the timeline, which replaces a separate education section.
+- About, in this order: how Gabriel got here, where he's going, how he works (four points), how he designs, main tools (icons from Simple Icons, copied into `assets/icons/`; AWS is text only) and skills by layer (no levels or ratings), a timeline, and current AWS study. The 2025 CS degree and Magna Cum Laude appear in the timeline, which replaces a separate education section.
 - Resume: the full resume as readable HTML, with the PDF download at the top. Its text matches `public/resume.pdf` word for word; change both together.
 - How this site is built: this repo's AWS architecture, Terraform, monthly cost, Lighthouse scores.
 - Contact: form backed by the contact API, plus an email link fallback.

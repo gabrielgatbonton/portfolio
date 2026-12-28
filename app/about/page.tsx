@@ -36,6 +36,15 @@ const habits = [
       </>
     ),
   },
+  {
+    title: "I make things clear for others.",
+    body: (
+      <>
+        I wrote the official <TextLink href="/case-studies/terraform-import/">Terraform guide</TextLink>{" "}
+        for every team on the platform, and I work with marketing on the company website.
+      </>
+    ),
+  },
 ];
 
 const principles = [

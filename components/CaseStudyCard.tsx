@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { CaseStudyFrontmatter } from "@/lib/content-schema";
+import type { CardData } from "@/lib/cards";
 import { readDiagramSvg } from "./Diagram";
 import { StatusBadge } from "./StatusBadge";
 
 type CaseStudyCardProps = {
-  study: CaseStudyFrontmatter;
+  study: CardData;
   /** Home has its own before and after section, so it hides the card's. */
   showKeyNumber?: boolean;
   /** h2 where the cards sit directly under the page's h1, h3 under a section's h2. */
@@ -20,7 +20,7 @@ export function CaseStudyCard({
 
   return (
     <article className="group relative overflow-hidden rounded-lg border border-border transition-colors hover:border-accent">
-      {/* A preview of the case study's diagram. Decorative: the case study has the full diagram and its description.
+      {/* A preview of the system's diagram. Decorative: the linked page has the full diagram and its description.
           The SVG keeps its aspect ratio and is capped at 280px high, so it is never cropped. */}
       <div
         aria-hidden="true"
@@ -34,7 +34,7 @@ export function CaseStudyCard({
           <span className="font-mono text-xs text-muted">{study.period}</span>
         </div>
         <Heading className="mt-3 text-lg font-semibold leading-snug">
-          <Link href={`/case-studies/${study.slug}/`} className="after:absolute after:inset-0">
+          <Link href={study.href ?? `/case-studies/${study.slug}/`} className="after:absolute after:inset-0">
             {study.title}
           </Link>
         </Heading>
