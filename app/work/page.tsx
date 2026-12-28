@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { CardScreenshots } from "@/components/Screenshot";
-import { StatusBadge } from "@/components/StatusBadge";
+import { StatusBadge, StatusKey } from "@/components/StatusBadge";
 import { getAllCaseStudies, getAllWork, type WorkItem } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -31,7 +31,9 @@ export default async function WorkPage() {
       <PageHeader
         title="Work"
         lead="Systems I've built or helped build, grouped by area. Where there's a case study, the card links to it."
-      />
+      >
+        <StatusKey />
+      </PageHeader>
       {[...byArea].map(([area, list]) => (
         <section key={area} className="mt-10 first:mt-0" aria-labelledby={areaId(area)}>
           <h2 id={areaId(area)} className="text-xl font-semibold">

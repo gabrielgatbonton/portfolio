@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Glance } from "@/components/Glance";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getCaseStudy, listSlugs } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -31,10 +32,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <header className="mb-10">
         <StatusBadge status={study.status} />
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{study.title}</h1>
-        <p className="mt-4 text-lg text-muted">{study.summary}</p>
+        <Glance glance={study.glance} />
+        <p className="mt-6 text-lg text-muted">{study.summary}</p>
         <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
-          <dt className="text-muted">Role</dt>
-          <dd>{study.role}</dd>
           <dt className="text-muted">Period</dt>
           <dd className="font-mono">{study.period}</dd>
           <dt className="text-muted">Stack</dt>

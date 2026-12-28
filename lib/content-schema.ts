@@ -19,6 +19,27 @@ const onlyWhenLive = (field: string) => ({
   path: [field],
 });
 
+/** The "At a glance" box. A result with a `before` is shown as before → after. */
+const glanceSchema = z
+  .object({
+    start: z.string().min(1),
+    did: z.string().min(1),
+    results: z
+      .array(
+        z
+          .object({
+            label: z.string().min(1),
+            before: z.string().min(1).optional(),
+            after: z.string().min(1),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(3),
+    role: z.string().min(1),
+  })
+  .strict();
+
 /** Frontmatter for content/case-studies/*.mdx (see CLAUDE.md). */
 export const caseStudyFrontmatterSchema = z
   .object({
@@ -35,6 +56,7 @@ export const caseStudyFrontmatterSchema = z
     keyNumber: z
       .object({ value: z.string().min(1), label: z.string().min(1) })
       .strict(),
+    glance: glanceSchema,
     /** Public URL of the product, only for public products that are live. */
     liveUrl: liveUrlSchema.optional(),
   })

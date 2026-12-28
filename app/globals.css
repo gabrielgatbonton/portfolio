@@ -13,6 +13,13 @@
   --surface: #f5f6f8;
   --accent: #1c4587;
   --accent-soft: #e8eef8;
+  /* Status badges: at least 4.5:1 on their soft background (see StatusBadge.test.tsx) */
+  --status-live: #166534;
+  --status-live-soft: #e7f6ec;
+  --status-testing: #a15c00;
+  --status-testing-soft: #fdf3d7;
+  --status-built: #1d4ed8;
+  --status-built-soft: #e8effe;
   color-scheme: light;
 }
 
@@ -26,6 +33,12 @@
     --surface: #161a21;
     --accent: #8fb0e8;
     --accent-soft: #1a2538;
+    --status-live: #86d9a0;
+    --status-live-soft: #12291b;
+    --status-testing: #f0c060;
+    --status-testing-soft: #2e2410;
+    --status-built: #93b8ff;
+    --status-built-soft: #16233f;
     color-scheme: dark;
   }
 }
@@ -39,6 +52,12 @@
   --color-surface: var(--surface);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-status-live: var(--status-live);
+  --color-status-live-soft: var(--status-live-soft);
+  --color-status-testing: var(--status-testing);
+  --color-status-testing-soft: var(--status-testing-soft);
+  --color-status-built: var(--status-built);
+  --color-status-built-soft: var(--status-built-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

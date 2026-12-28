@@ -34,15 +34,17 @@ contact-api/         Lambda for the contact form (TypeScript)
 ```
 
 ## Pages
-- Home: one-line positioning, 3 featured case studies, key numbers, links to resume, LinkedIn, GitHub, contact.
-- Case studies: 4 to 6 deep write-ups (template below).
+- Home: role line and a short intro that links to How this site is built, four "Before and after" tiles that link to case studies, the 4 featured cards (the first four on the Case studies page), links to resume, LinkedIn, GitHub, contact.
+- Case studies: 4 to 6 deep write-ups (template below), plus a card for How this site is built (`siteCard` in `lib/cards.ts`). Order: pricing calculator, this site on AWS, Terraform import, status page, operations platform, Kubernetes. `order` sets it, and only the first four are `featured`.
 - Work: the full project list: systems Gabriel has built or helped build, grouped by area. A card with a case study links to it ("Read the case study").
-- About: how Gabriel got here (frontend to cloud), what he does now, how he designs, a timeline, skills by layer (no levels or ratings) and current AWS study. The 2025 CS degree and Magna Cum Laude appear in the timeline, which replaces a separate education section.
+- About, in this order: how Gabriel got here, where he's going, how he works (four points), how he designs, main tools (icons from Simple Icons, copied into `assets/icons/`; AWS is text only) and skills by layer (no levels or ratings), a timeline, and current AWS study. The 2025 CS degree and Magna Cum Laude appear in the timeline, which replaces a separate education section.
 - Resume: the full resume as readable HTML, with the PDF download at the top. Its text matches `public/resume.pdf` word for word; change both together.
 - How this site is built: this repo's AWS architecture, Terraform, monthly cost, Lighthouse scores.
 - Contact: form backed by the contact API, plus an email link fallback.
 
 ## Case study template (every case study, in this order)
+An "At a glance" box (from the `glance` frontmatter) comes directly under the title, before these sections.
+
 1. Context: who it served and why it mattered (2 to 3 sentences).
 2. Constraints: what the platform, team or budget would not allow.
 3. Architecture: one diagram; for non-AWS work also an "AWS equivalent" view.
@@ -51,7 +53,7 @@ contact-api/         Lambda for the contact form (TypeScript)
 6. What I'd do differently: one honest paragraph.
 7. Stack and my role.
 
-Frontmatter: `title`, `slug`, `summary` (one-line outcome), `status` (`live` | `built` | `in-testing` | `to-build`), `role`, `period`, `stack[]`, `featured`, `order`, `keyNumber` (`value` and `label`: one confirmed figure shown on the case study card), and `liveUrl` (only for live public products). Each card also shows a preview of `public/diagrams/<slug>.svg`.
+Frontmatter: `title`, `slug`, `summary` (one-line outcome), `status` (`live` | `built` | `in-testing` | `to-build`), `role`, `period`, `stack[]`, `featured`, `order`, `keyNumber` (`value` and `label`: one confirmed figure shown on the case study card), `glance` (`start` (shown as "Starting point"), `did`, `role`, and 1 to 3 `results`, each with `label`, `after` and an optional `before`; mark planned or estimated values in the text), and `liveUrl` (only for live public products). Each card also shows a preview of `public/diagrams/<slug>.svg`.
 
 Work card frontmatter (`content/work/*.mdx`): `title`, `slug`, `summary`, `status`, `area`, `stack[]`, `order`, and optional `caseStudy` (a case study slug). The build fails if `caseStudy` names a case study that doesn't exist. Within each area, cards with a case study come first.
 
@@ -63,7 +65,7 @@ Work card frontmatter (`content/work/*.mdx`): `title`, `slug`, `summary`, `statu
 - Calm and doc-like: single reading column (~70ch) with wide breakouts for diagrams; generous whitespace.
 - Light and dark mode. One accent: navy close to `#1c4587` (matches the CV).
 - Diagrams: one consistent SVG style; accent marks "the part I built"; official AWS icons on AWS views only.
-- Status badges: Live, Built, In testing, To build.
+- Status badges: Live (green), In testing (amber), Built (blue), To build (neutral). Always show the word; text contrast at least 4.5:1 in light and dark. The Case studies and Work pages show a one-line key under the intro. These are the only colors besides the accent.
 - Minimal motion: hover states only. Respect `prefers-reduced-motion`.
 - Accessibility: WCAG 2.2 AA, semantic headings, alt text on every diagram describing the architecture.
 - Budgets: Lighthouse 95+ in all four categories; keep JS small (prefer Server Components at build time).
