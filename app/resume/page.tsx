@@ -117,7 +117,7 @@ export default function ResumePage() {
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
               <strong>Converge Cloud Pricing Calculator</strong> (live since Mar 2026): designed and
-              built the app and its CI/CD, then made it fault tolerant across{" "}
+              built the frontend and CI/CD, then made it fault tolerant across{" "}
               <strong>2 availability zones</strong> with a <strong>load balancer</strong>,{" "}
               <strong>WAF</strong> and <strong>auto scaling</strong>.
             </li>
@@ -146,9 +146,9 @@ export default function ResumePage() {
               Terraform guide.
             </li>
             <li>
-              <strong>Kubernetes (in testing):</strong> building the platform to move 10 services
-              onto one cluster per environment; staging has 3 control-plane nodes across 2 zones,
-              with backup restores and network policies tested.
+              <strong>Kubernetes (in testing):</strong> co-architecting with a colleague the move
+              of 10 services to one cluster per environment; staging (3 control-plane nodes, 2 zones)
+              has tested backup restores and network policies.
             </li>
             <li>
               Design cloud architectures for leadership-led projects, focused on reliability, cost
