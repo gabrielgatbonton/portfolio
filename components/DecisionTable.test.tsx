@@ -25,7 +25,7 @@ describe("DecisionTable", () => {
   const html = renderToStaticMarkup(<DecisionTable>{table}</DecisionTable>);
 
   it("shows the intro line", () => {
-    expect(html).toContain(DECISION_TABLE_INTRO.replace("'", "&#x27;").replace("'", "&#x27;"));
+    expect(html).toContain(DECISION_TABLE_INTRO.replaceAll("'", "&#x27;"));
   });
 
   it("marks only the chosen body cell, with a screen reader label", () => {
