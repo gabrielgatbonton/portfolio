@@ -50,14 +50,9 @@
   <rect class="group dashed" x="338" y="317" width="649" height="60" rx="8"/>
   <text class="start" x="352" y="352">Platform</text>
   <text class="note start" x="493" y="352">CI runners and monitoring (planned)</text>
-  <!-- Control plane (accent on the Zone A pair) -->
-  <rect class="accent-box" x="338" y="397" width="142" height="46" rx="8"/>
-  <text class="on-accent" x="409" y="425">Control plane</text>
-  <rect class="accent-box" x="494" y="397" width="142" height="46" rx="8"/>
-  <text class="on-accent" x="565" y="425">Control plane</text>
-  <text class="note" x="487" y="468">losing Zone A loses quorum (accepted)</text>
-  <rect class="box" x="766" y="397" width="142" height="46" rx="8"/>
-  <text x="837" y="425">Control plane</text>
+  <!-- Control plane spanning both zones -->
+  <rect class="accent-box" x="338" y="393" width="649" height="78" rx="8"/>
+  <text class="on-accent" x="662" y="437">Control plane: three nodes across both zones</text>
   <!-- Traffic -->
   <rect class="box" x="582" y="1" width="160" height="46" rx="8"/>
   <text x="662" y="29">Load balancer</text>
