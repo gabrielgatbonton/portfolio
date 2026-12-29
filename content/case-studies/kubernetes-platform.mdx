@@ -41,7 +41,7 @@ Our ten services, including the internal operations platform and the public pric
 <Diagram
   src="/diagrams/kubernetes-platform.svg"
   caption="The target design. The staging cluster is built, but no application runs on it yet."
-  alt="The target design for a staging cluster spread across two zones. The cluster is built, but no application runs on it yet. It has two control-plane nodes in Zone A and one in Zone B. Losing Zone A loses quorum, which is accepted. Separate node pools spanning both zones run public workloads and staff workloads. A platform pool for CI runners and monitoring (Prometheus, Grafana and Loki) is planned, not installed. In the design, a load balancer routes straight to pods in the public pool. Production data reaches staging through a one-way storage copy with no network path."
+  alt="The target design for a staging cluster spread across two zones. The cluster is built, but no application runs on it yet. Its control plane has three nodes spread across both zones. Separate node pools spanning both zones run public workloads and staff workloads. A platform pool for CI runners and monitoring (Prometheus, Grafana and Loki) is planned, not installed. In the design, a load balancer routes straight to pods in the public pool. Production data reaches staging through a one-way storage copy with no network path."
 />
 
 **AWS equivalent:** Amazon EKS removes the hardest part, since AWS runs the control plane across three Availability Zones. Managed node groups replace the node pools, the AWS Load Balancer Controller with IP targets routes straight to pods, RDS Multi-AZ and ElastiCache replace the self-run databases, and Amazon Managed Prometheus and Grafana can replace the planned self-hosted monitoring.
@@ -52,7 +52,7 @@ Our ten services, including the internal operations platform and the public pric
 
 | Decision | Chosen | Not chosen | Why, and what it costs |
 | --- | --- | --- | --- |
-| Control plane | Three control-plane nodes across both zones | A single control-plane node | The cluster survives losing a node. **Cost:** with only two zones, losing the zone that holds two nodes still stops the control plane. We accepted that because the platform has only two zones. |
+| Control plane | Three control-plane nodes across both zones | A single control-plane node | The cluster survives losing a node. **Cost:** three nodes can't be split evenly across two zones, so a zone failure is harder to survive than with three zones. |
 | Traffic into the cluster | Load balancer routes straight to pods | An in-cluster ingress proxy | There are no proxy pods that could run out of resources. **Cost:** certificate renewal and some routing features have to be handled outside the cluster. |
 | Workload isolation | Separate node pools for public and staff workloads | One shared pool | Public sites never share machines with staff systems. **Cost:** more pools to size, and every workload needs a placement rule. |
 | Deploy credentials | CI runners inside the cluster | External runners with cluster credentials | By design, deploy credentials never leave the cluster. **Cost:** the cluster carries its own CI load, so those jobs get the lowest priority. |
@@ -72,7 +72,7 @@ Our ten services, including the internal operations platform and the public pric
 
 ## What I'd do differently
 
-Two zones force an uncomfortable quorum trade-off. On a platform with three zones, or with a managed control plane like EKS, that risk disappears, and it's the first thing I'd change given the option. I'd also bring in a shared Redis early, so services can share sessions and caches.
+Kubernetes control planes work best across three zones, so designing for two means a trade-off. With a third zone, or a managed control plane like EKS, that trade-off goes away, and it's the first thing I'd change given the option. I'd also bring in a shared Redis early, so services can share sessions and caches.
 
 ## Stack and my role
 
